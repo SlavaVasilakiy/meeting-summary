@@ -6,7 +6,7 @@ const decisionSchema = {
   },
   required: ["value", "options"],
   additionalProperties: false,
-};
+} as const;
 
 export const meetingResultSchema = {
   type: "object",
@@ -30,4 +30,4 @@ export const meetingResultSchema = {
   },
   required: ["summary", "tasks", "openQuestions", "suggestions"],
   additionalProperties: false,
-};
+} as const;

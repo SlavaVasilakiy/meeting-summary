@@ -1,10 +1,4 @@
-export type MeetingResult = {
-  summary: string;
-  tasks: Array<{
-    action: string;
-    assignee: { value: string | null; options: string[] };
-    deadline: { value: string | null; options: string[] };
-  }>;
-  openQuestions: string[];
-  suggestions: string[];
-};
+import type { FromSchema } from "json-schema-to-ts";
+import type { meetingResultSchema } from "../lib/meeting-result-schema";
+
+export type MeetingResult = FromSchema<typeof meetingResultSchema>;
