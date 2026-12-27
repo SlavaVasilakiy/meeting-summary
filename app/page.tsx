@@ -15,7 +15,7 @@ export default function Home() {
   const [meetingText, setMeetingText] = useState('');
   const [result, setResult] = useState<MeetingResult | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<'generic' | 'rate-limited' | null>(null);
   const [isHintVisible, setIsHintVisible] = useState(false);
   const processingRef = useRef(false);
   const submitWrapRef = useRef<HTMLSpanElement>(null);
@@ -48,7 +48,7 @@ export default function Home() {
     setMeetingText(event.target.value);
     setIsHintVisible(false);
     setResult(null);
-    setError('');
+    setError(null);
   }
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -58,7 +58,7 @@ export default function Home() {
     processingRef.current = true;
     setIsProcessing(true);
     setResult(null);
-    setError('');
+    setError(null);
 
     try {
       const response = await fetch('/api/summarize', {
@@ -67,11 +67,14 @@ export default function Home() {
         body: JSON.stringify({ text: meetingText }),
       });
 
-      if (!response.ok) throw new Error('Не удалось сформировать резюме.');
+      if (!response.ok) {
+        setError(response.status === 429 ? 'rate-limited' : 'generic');
+        return;
+      }
 
       setResult((await response.json()) as MeetingResult);
     } catch {
-      setError('Не удалось сформировать резюме. Попробуйте ещё раз.');
+      setError('generic');
     } finally {
       processingRef.current = false;
       setIsProcessing(false);
@@ -238,10 +241,14 @@ export default function Home() {
                 !
               </span>
               <h3 className={styles['meeting-page__empty-title']}>
-                Не удалось сформировать резюме
+                {error === 'rate-limited' ?
+                  'Слишком много запросов. Попробуйте позже.'
+                : 'Не удалось сформировать резюме'}
               </h3>
               <p className={styles['meeting-page__empty-description']}>
-                Текст встречи сохранён. Попробуйте ещё раз.
+                {error === 'rate-limited' ?
+                  'Текст встречи сохранён.'
+                : 'Текст встречи сохранён. Попробуйте ещё раз.'}
               </p>
               <button
                 className={styles['meeting-page__retry']}

@@ -3,7 +3,7 @@
   padding: 32px 48px 28px;
   color: #302d28;
   background: #f7f5ef;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 14px;
   line-height: 1.55;
 }
@@ -33,7 +33,7 @@
 
 .meeting-page__title {
   margin: 52px 0 8px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(32px, 4vw, 46px);
   font-weight: 400;
   letter-spacing: -0.04em;
@@ -81,7 +81,7 @@
 
 .meeting-page__panel-title {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: 25px;
   font-weight: 400;
   letter-spacing: -0.03em;
@@ -147,10 +147,10 @@
   gap: 16px;
   min-height: 43px;
   padding: 0 17px;
-  border: 1px solid #bf6d50;
+  border: 1px solid #a85e45;
   border-radius: 9px;
   color: #fffefa;
-  background: #bf6d50;
+  background: #a85e45;
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -159,8 +159,8 @@
 
 .meeting-page__submit:not(:disabled):hover,
 .meeting-page__retry:hover {
-  border-color: #a85e45;
-  background: #a85e45;
+  border-color: #8f4d39;
+  background: #8f4d39;
 }
 
 .meeting-page__submit:disabled {
@@ -203,6 +203,7 @@
 .meeting-page__submit:focus-visible,
 .meeting-page__retry:focus-visible,
 .copy-control__button:focus-visible,
+.copy-control__close:focus-visible,
 .copy-control__textarea:focus-visible {
   outline: 3px solid #ca8c71;
   outline-offset: 3px;
@@ -226,7 +227,7 @@
 
 .meeting-page__loader::before,
 .meeting-page__loader::after {
-  content: "";
+  content: '';
   grid-area: 1 / 1;
   border: 8px solid transparent;
   border-radius: 50%;
@@ -252,7 +253,7 @@
 
 .meeting-page__empty-title {
   margin: 20px 0 6px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: 20px;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -413,7 +414,7 @@
 .result-card__detail-label {
   display: inline-block;
   min-width: 100px;
-  color: #9a9083;
+  color: #766d62;
 }
 
 .copy-control {
@@ -478,6 +479,35 @@
   font-size: 12px;
 }
 
+.copy-control__fallback-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.copy-control__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border: 0;
+  border-radius: 6px;
+  color: #625b52;
+  background: transparent;
+  cursor: pointer;
+}
+
+.copy-control__close:hover {
+  background: #f1eee8;
+}
+
+.copy-control__close svg {
+  width: 16px;
+  height: 16px;
+}
+
 .copy-control__textarea {
   display: block;
   margin-top: 8px;
@@ -507,9 +537,16 @@
   @supports (background-clip: text) or (-webkit-background-clip: text) {
     .meeting-page__shimmer {
       background-image:
-        linear-gradient(90deg, transparent calc(50% - 36px), currentColor, transparent calc(50% + 36px)),
+        linear-gradient(
+          90deg,
+          transparent calc(50% - 36px),
+          currentColor,
+          transparent calc(50% + 36px)
+        ),
         linear-gradient(rgb(114 106 97 / 55%), rgb(114 106 97 / 55%));
-      background-size: 250% 100%, auto;
+      background-size:
+        250% 100%,
+        auto;
       background-repeat: no-repeat;
       background-clip: text;
       -webkit-background-clip: text;
@@ -520,12 +557,18 @@
 }
 
 @keyframes meeting-page__loader {
-  to { transform: rotate(1turn); }
+  to {
+    transform: rotate(1turn);
+  }
 }
 
 @keyframes meeting-page__shimmer {
-  from { background-position: 100% center; }
-  to { background-position: 0% center; }
+  from {
+    background-position: 100% center;
+  }
+  to {
+    background-position: 0% center;
+  }
 }
 
 @media (min-width: 801px) and (min-height: 700px) {
