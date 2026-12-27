@@ -1,6 +1,12 @@
 'use client';
 
-import { useRef, useState, type ChangeEvent, type SubmitEvent } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type SubmitEvent,
+} from 'react';
 import { ResultWithCopy } from '../components/result-with-copy';
 import type { MeetingResult } from '../types/meeting';
 import styles from './page.module.css';
@@ -10,13 +16,37 @@ export default function Home() {
   const [result, setResult] = useState<MeetingResult | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState('');
+  const [isHintVisible, setIsHintVisible] = useState(false);
   const processingRef = useRef(false);
+  const submitWrapRef = useRef<HTMLSpanElement>(null);
   const isTextEmpty = meetingText.trim().length === 0;
   const isSubmitDisabled = isTextEmpty || isProcessing;
-  const emptyTextHint = 'Введите текст встречи, чтобы сформировать итоги';
+  const emptyTextHint = 'Введите текст встречи, чтобы сформировать резюме';
+
+  useEffect(() => {
+    if (!isHintVisible) return;
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') setIsHintVisible(false);
+    }
+
+    function handleOutsidePointer(event: PointerEvent) {
+      if (!submitWrapRef.current?.contains(event.target as Node)) {
+        setIsHintVisible(false);
+      }
+    }
+
+    document.addEventListener('keydown', handleEscape);
+    document.addEventListener('pointerdown', handleOutsidePointer);
+    return () => {
+      document.removeEventListener('keydown', handleEscape);
+      document.removeEventListener('pointerdown', handleOutsidePointer);
+    };
+  }, [isHintVisible]);
 
   function handleTextChange(event: ChangeEvent<HTMLTextAreaElement>) {
     setMeetingText(event.target.value);
+    setIsHintVisible(false);
     setResult(null);
     setError('');
   }
@@ -37,11 +67,11 @@ export default function Home() {
         body: JSON.stringify({ text: meetingText }),
       });
 
-      if (!response.ok) throw new Error('Не удалось сформировать итоги.');
+      if (!response.ok) throw new Error('Не удалось сформировать резюме.');
 
       setResult((await response.json()) as MeetingResult);
     } catch {
-      setError('Не удалось сформировать итоги. Попробуйте ещё раз.');
+      setError('Не удалось сформировать резюме. Попробуйте ещё раз.');
     } finally {
       processingRef.current = false;
       setIsProcessing(false);
@@ -71,9 +101,14 @@ export default function Home() {
           Встречи становятся понятнее
         </h1>
         <p className={styles['meeting-page__subtitle']}>
-          Превратите текст встречи в ясные итоги и следующие шаги.
+          Получите резюме встречи и список задач из текста.
         </p>
       </header>
+
+      <span className={styles['meeting-page__visually-hidden']} role='status'>
+        {isProcessing && 'Формируем резюме...'}
+        {!isProcessing && result && 'Резюме сформировано.'}
+      </span>
 
       <div className={styles['meeting-page__workspace']}>
         <section
@@ -101,31 +136,66 @@ export default function Home() {
             >
               Текст встречи
             </label>
+            <span
+              id='meeting-text-hint'
+              className={styles['meeting-page__visually-hidden']}
+            >
+              {emptyTextHint}
+            </span>
             <textarea
               id='meeting-text'
               className={styles['meeting-page__textarea']}
               value={meetingText}
               onChange={handleTextChange}
+              onFocus={() => setIsHintVisible(false)}
+              onPointerDown={() => setIsHintVisible(false)}
               placeholder={emptyTextHint}
+              aria-describedby={
+                isTextEmpty && !isProcessing ? 'meeting-text-hint' : undefined
+              }
               disabled={isProcessing}
             />
             <div className={styles['meeting-page__form-footer']}>
               <span
-                title={isTextEmpty ? emptyTextHint : undefined}
+                ref={submitWrapRef}
                 className={`${styles['meeting-page__submit-wrap']} ${isSubmitDisabled ? styles['meeting-page__submit-wrap--disabled'] : ''}`}
+                onPointerEnter={(event) => {
+                  if (
+                    event.pointerType !== 'touch' &&
+                    isTextEmpty &&
+                    !isProcessing
+                  ) {
+                    setIsHintVisible(true);
+                  }
+                }}
+                onPointerLeave={(event) => {
+                  if (event.pointerType !== 'touch') setIsHintVisible(false);
+                }}
+                onPointerDown={() => {
+                  if (isTextEmpty && !isProcessing) setIsHintVisible(true);
+                }}
               >
+                {isTextEmpty && !isProcessing && isHintVisible && (
+                  <span
+                    className={styles['meeting-page__hint']}
+                    aria-hidden='true'
+                  >
+                    <span className={styles['meeting-page__hint-text']}>
+                      {emptyTextHint}
+                    </span>
+                  </span>
+                )}
                 <button
                   className={styles['meeting-page__submit']}
                   type='submit'
                   disabled={isSubmitDisabled}
-                  title={isTextEmpty ? emptyTextHint : undefined}
                 >
                   <span
                     className={
                       isProcessing ? styles['meeting-page__shimmer'] : undefined
                     }
                   >
-                    Сформировать итоги
+                    Сформировать резюме
                   </span>
                 </button>
               </span>
@@ -149,13 +219,13 @@ export default function Home() {
             </div>
           </div>
           {isProcessing && (
-            <div className={styles['meeting-page__empty']} role='status'>
+            <div className={styles['meeting-page__empty']}>
               <span
                 className={styles['meeting-page__loader']}
                 aria-hidden='true'
               />
               <p className={styles['meeting-page__shimmer']}>
-                Формируем итоги...
+                Формируем резюме...
               </p>
             </div>
           )}
@@ -168,7 +238,7 @@ export default function Home() {
                 !
               </span>
               <h3 className={styles['meeting-page__empty-title']}>
-                Не удалось сформировать итоги
+                Не удалось сформировать резюме
               </h3>
               <p className={styles['meeting-page__empty-description']}>
                 Текст встречи сохранён. Попробуйте ещё раз.
@@ -185,10 +255,10 @@ export default function Home() {
           {!isProcessing && !error && !result && (
             <div className={styles['meeting-page__empty']}>
               <h3 className={styles['meeting-page__empty-title']}>
-                Здесь появятся итоги встречи
+                Здесь появится резюме встречи
               </h3>
               <p className={styles['meeting-page__empty-description']}>
-                Вставьте текст и нажмите «Сформировать итоги».
+                Вставьте текст и нажмите «Сформировать резюме».
               </p>
             </div>
           )}
