@@ -438,10 +438,12 @@
   cursor: pointer;
 }
 
-.copy-control__button:hover {
-  border-color: #e6e0d6;
-  color: #504a42;
-  background: #fffefa;
+@media (hover: hover) {
+  .copy-control__button:hover {
+    border-color: #e6e0d6;
+    color: #504a42;
+    background: #fffefa;
+  }
 }
 
 .copy-control__icon {

@@ -15,6 +15,7 @@ export function CopyButton({
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const touchRef = useRef(false);
   const fallbackId = useId();
 
   useEffect(
@@ -51,7 +52,16 @@ export function CopyButton({
         ref={buttonRef}
         type='button'
         className={`${styles['copy-control__button']} ${showLabel ? styles['copy-control__button--labelled'] : ''}`}
-        onClick={handleCopy}
+        onPointerDown={(event) => {
+          touchRef.current = event.pointerType === 'touch';
+        }}
+        onClick={(event) => {
+          if (event.detail !== 0 && touchRef.current) {
+            event.currentTarget.blur();
+          }
+          touchRef.current = false;
+          void handleCopy();
+        }}
         aria-label={label}
         title={label}
       >
