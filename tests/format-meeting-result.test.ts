@@ -183,3 +183,33 @@ test('copies a suggestion without inventing an open question or task', () => {
     ].join('\n'),
   );
 });
+
+test('uses English labels while preserving the source-language task details', () => {
+  assert.equal(
+    formatTask(exampleUnresolvedAssigneeAndDeadline.tasks[0], 'en'),
+    [
+      'Подготовить макет',
+      'Assignee: Not assigned',
+      'Options: Аня, Борис',
+      'Deadline: Not specified',
+      'Options: к среде, к пятнице',
+      'Final decision has not been made',
+    ].join('\n'),
+  );
+});
+
+test('copies English headings and fallbacks without translating generated content', () => {
+  assert.equal(
+    formatMeetingResult(exampleOpenQuestionOnly, 'en'),
+    [
+      'Meeting summary',
+      'Выбор тарифа для проекта отложен.',
+      '',
+      'Tasks',
+      'No tasks identified',
+      '',
+      'Open questions',
+      '- Какой тариф выбрать для проекта?',
+    ].join('\n'),
+  );
+});

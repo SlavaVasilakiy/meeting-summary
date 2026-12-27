@@ -1,17 +1,21 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { translations, type Language } from '../lib/translations';
 import styles from '../app/page.module.css';
 
 type CopyButtonProps = {
   text: string;
   label: string;
+  language: Language;
   showLabel?: boolean;
 };
 
 export function CopyButton({
   text,
   label,
+  language,
   showLabel = false,
 }: CopyButtonProps) {
+  const t = translations[language];
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -89,24 +93,20 @@ export function CopyButton({
           </svg>
         }
         {showLabel && (
-          <span>
-            {status === 'success' ? 'Скопировано' : 'Скопировать всё'}
-          </span>
+          <span>{status === 'success' ? t.copied : t.copyAll}</span>
         )}
       </button>
       <span className={styles['meeting-page__visually-hidden']} role='status'>
-        {status === 'success' ? 'Скопировано' : ''}
+        {status === 'success' ? t.copied : ''}
       </span>
       {status === 'error' && (
         <div className={styles['copy-control__fallback']} role='alert'>
           <div className={styles['copy-control__fallback-heading']}>
-            <label htmlFor={fallbackId}>
-              Не удалось скопировать. Скопируйте текст вручную.
-            </label>
+            <label htmlFor={fallbackId}>{t.copyError}</label>
             <button
               type='button'
               className={styles['copy-control__close']}
-              aria-label='Закрыть поле ручного копирования'
+              aria-label={t.closeCopyError}
               onClick={closeFallback}
             >
               <svg

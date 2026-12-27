@@ -23,8 +23,17 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Введите текст встречи.' }, { status: 400 });
   }
 
+  if ('language' in body && body.language !== 'ru' && body.language !== 'en') {
+    return Response.json(
+      { error: 'Некорректный язык интерфейса.' },
+      { status: 400 },
+    );
+  }
+
+  const language = 'language' in body && body.language === 'en' ? 'en' : 'ru';
+
   try {
-    const result = await summarizeWithOpenAI(body.text);
+    const result = await summarizeWithOpenAI(body.text, language);
     return Response.json(result);
   } catch (error) {
     if (error instanceof APIError) {
@@ -38,7 +47,7 @@ export async function POST(request: Request) {
     }
     return Response.json(
       { error: 'Не удалось сформировать резюме. Попробуйте ещё раз.' },
-      { status: 502 },
+      { status: error instanceof APIError && error.status === 429 ? 429 : 502 },
     );
   }
 }

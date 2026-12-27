@@ -1,17 +1,26 @@
 import type { MeetingResult } from '../types/meeting';
 import { formatTask } from '../lib/format-meeting-result';
+import { translations, type Language } from '../lib/translations';
 import styles from '../app/page.module.css';
 import { CopyButton } from './copy-button';
 
-export function SummaryCard({ result }: { result: MeetingResult }) {
+export function SummaryCard({
+  result,
+  language,
+}: {
+  result: MeetingResult;
+  language: Language;
+}) {
+  const t = translations[language];
   return (
     <div className={styles['meeting-result__content']}>
       <section className={styles['result-card']}>
         <div className={styles['result-card__heading']}>
-          <h3 className={styles['result-card__title']}>Резюме встречи</h3>
+          <h3 className={styles['result-card__title']}>{t.resultTitle}</h3>
           <CopyButton
             text={result.summary}
-            label='Скопировать резюме встречи'
+            label={t.copySummary}
+            language={language}
           />
         </div>
         <p className={styles['result-card__text']}>{result.summary}</p>
@@ -19,15 +28,13 @@ export function SummaryCard({ result }: { result: MeetingResult }) {
 
       <section className={styles['meeting-result__section']}>
         <div className={styles['meeting-result__section-heading']}>
-          <h3 className={styles['meeting-result__section-title']}>Задачи</h3>
+          <h3 className={styles['meeting-result__section-title']}>{t.tasks}</h3>
           <span className={styles['meeting-result__count']}>
             {result.tasks.length}
           </span>
         </div>
         {result.tasks.length === 0 ?
-          <p className={styles['meeting-result__empty-tasks']}>
-            Задачи не выявлены
-          </p>
+          <p className={styles['meeting-result__empty-tasks']}>{t.noTasks}</p>
         : <ul className={styles['meeting-result__tasks']}>
             {result.tasks.map((task, index) => (
               <li className={styles['result-card']} key={index}>
@@ -36,42 +43,43 @@ export function SummaryCard({ result }: { result: MeetingResult }) {
                     {task.action}
                   </p>
                   <CopyButton
-                    text={formatTask(task)}
-                    label={`Скопировать задачу: ${task.action}`}
+                    text={formatTask(task, language)}
+                    label={`${t.copyTask}: ${task.action}`}
+                    language={language}
                   />
                 </div>
                 <div className={styles['result-card__details']}>
                   <p className={styles['result-card__detail']}>
                     <span className={styles['result-card__detail-label']}>
-                      Ответственный
+                      {t.assignee}
                     </span>{' '}
-                    {task.assignee.value ?? 'Не назначен'}
+                    {task.assignee.value ?? t.unassigned}
                   </p>
                   {task.assignee.options.length > 0 && (
                     <p className={styles['result-card__detail']}>
                       <span className={styles['result-card__detail-label']}>
-                        Варианты
+                        {t.options}
                       </span>{' '}
                       {task.assignee.options.join(', ')}
                     </p>
                   )}
                   <p className={styles['result-card__detail']}>
                     <span className={styles['result-card__detail-label']}>
-                      Срок
+                      {t.deadline}
                     </span>{' '}
-                    {task.deadline.value ?? 'Не определён'}
+                    {task.deadline.value ?? t.noDeadline}
                   </p>
                   {task.deadline.options.length > 0 && (
                     <>
                       <p className={styles['result-card__detail']}>
                         <span className={styles['result-card__detail-label']}>
-                          Варианты
+                          {t.options}
                         </span>{' '}
                         {task.deadline.options.join(', ')}
                       </p>
                       {task.deadline.value === null && (
                         <p className={styles['result-card__detail']}>
-                          Окончательное решение не принято
+                          {t.notDecided}
                         </p>
                       )}
                     </>
@@ -90,12 +98,13 @@ export function SummaryCard({ result }: { result: MeetingResult }) {
       {result.openQuestions.length > 0 && (
         <section className={styles['result-card']}>
           <div className={styles['result-card__heading']}>
-            <h3 className={styles['result-card__title']}>Открытые вопросы</h3>
+            <h3 className={styles['result-card__title']}>{t.questions}</h3>
             <CopyButton
               text={result.openQuestions
                 .map((question) => `- ${question}`)
                 .join('\n')}
-              label='Скопировать открытые вопросы'
+              label={t.copyQuestions}
+              language={language}
             />
           </div>
           <ul className={styles['result-card__list']}>
@@ -110,12 +119,13 @@ export function SummaryCard({ result }: { result: MeetingResult }) {
       {result.suggestions.length > 0 && (
         <section className={styles['result-card']}>
           <div className={styles['result-card__heading']}>
-            <h3 className={styles['result-card__title']}>Предложения</h3>
+            <h3 className={styles['result-card__title']}>{t.suggestions}</h3>
             <CopyButton
               text={result.suggestions
                 .map((suggestion) => `- ${suggestion}`)
                 .join('\n')}
-              label='Скопировать предложения'
+              label={t.copySuggestions}
+              language={language}
             />
           </div>
           <ul className={styles['result-card__list']}>
