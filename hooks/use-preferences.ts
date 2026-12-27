@@ -1,61 +1,40 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useState } from 'react';
+import { languageCookie, themeCookie, type Theme } from '../lib/preferences';
 import { translations, type Language } from '../lib/translations';
 
-export type Theme = 'light' | 'dark';
-
-// The server and the first client render use the same defaults.
-const subscribeToHydration = () => () => {};
-const getClientSnapshot = () => true;
-const getServerSnapshot = () => false;
-
-function readPreference(key: string): string | null {
+function savePreference(name: string, value: string) {
   try {
-    return window.localStorage.getItem(key);
+    document.cookie = `${name}=${value}; Path=/; Max-Age=31536000; SameSite=Lax`;
   } catch {
-    return null;
+    // The preference still works until the page is reloaded.
   }
 }
 
-function savePreference(key: string, value: string) {
-  try {
-    window.localStorage.setItem(key, value);
-  } catch {
-    // Preferences still work for the current page when storage is unavailable.
-  }
-}
-
-export function usePreferences() {
-  const hydrated = useSyncExternalStore(
-    subscribeToHydration,
-    getClientSnapshot,
-    getServerSnapshot,
-  );
-  const [selectedLanguage, setSelectedLanguage] = useState<Language | null>(
-    null,
-  );
-  const [selectedTheme, setSelectedTheme] = useState<Theme | null>(null);
+export function usePreferences(initialLanguage: Language, initialTheme: Theme) {
+  const [language, setLanguage] = useState(initialLanguage);
+  const [theme, setTheme] = useState(initialTheme);
   const [hasChangedTheme, setHasChangedTheme] = useState(false);
-  const storedLanguage =
-    hydrated ? readPreference('meeting-summary-language') : null;
-  const storedTheme = hydrated ? readPreference('meeting-summary-theme') : null;
-  const language = selectedLanguage ?? (storedLanguage === 'en' ? 'en' : 'ru');
-  const theme = selectedTheme ?? (storedTheme === 'dark' ? 'dark' : 'light');
-  const t = translations[language];
-  useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
 
   function changeLanguage(nextLanguage: Language) {
-    setSelectedLanguage(nextLanguage);
-    savePreference('meeting-summary-language', nextLanguage);
+    document.documentElement.lang = nextLanguage;
+    setLanguage(nextLanguage);
+    savePreference(languageCookie, nextLanguage);
   }
 
   function toggleTheme() {
     const nextTheme = theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = nextTheme;
+    setTheme(nextTheme);
     setHasChangedTheme(true);
-    setSelectedTheme(nextTheme);
-    savePreference('meeting-summary-theme', nextTheme);
+    savePreference(themeCookie, nextTheme);
   }
 
-  return { language, theme, hasChangedTheme, t, changeLanguage, toggleTheme };
+  return {
+    language,
+    theme,
+    hasChangedTheme,
+    t: translations[language],
+    changeLanguage,
+    toggleTheme,
+  };
 }

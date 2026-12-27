@@ -2,7 +2,7 @@ html {
   background: #f7f5ef;
 }
 
-html:has(main[data-theme='dark']) {
+html[data-theme='dark'] {
   background: #1d1c1a;
   color-scheme: dark;
 }

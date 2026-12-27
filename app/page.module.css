@@ -101,6 +101,15 @@
   padding: 8px;
 }
 
+.meeting-page__theme--dark,
+:global(html[data-theme='dark']) .meeting-page__theme--light {
+  display: none;
+}
+
+:global(html[data-theme='dark']) .meeting-page__theme--dark {
+  display: initial;
+}
+
 .meeting-page__theme svg {
   width: 18px;
   height: 18px;
@@ -628,136 +637,141 @@
   color: #726a61;
 }
 
-.meeting-page[data-theme='dark'] {
+:global(html[data-theme='dark']) .meeting-page {
   color: #f0ebe3;
   background: #1d1c1a;
   color-scheme: dark;
 }
 
-.meeting-page[data-theme='dark'] .meeting-page__brand {
+:global(html[data-theme='dark']) .meeting-page .meeting-page__brand {
   color: #f0ebe3;
 }
 
-.meeting-page[data-theme='dark'] .meeting-page__subtitle,
-.meeting-page[data-theme='dark'] .meeting-page__empty-description,
-.meeting-page[data-theme='dark'] .meeting-result__ready {
+:global(html[data-theme='dark']) .meeting-page .meeting-page__subtitle,
+:global(html[data-theme='dark']) .meeting-page .meeting-page__empty-description,
+:global(html[data-theme='dark']) .meeting-page .meeting-result__ready {
   color: #c2b9ad;
 }
 
-.meeting-page[data-theme='dark'] .meeting-page__panel,
-.meeting-page[data-theme='dark'] .copy-control__fallback {
+:global(html[data-theme='dark']) .meeting-page .meeting-page__panel,
+:global(html[data-theme='dark']) .meeting-page .copy-control__fallback {
   border-color: #49443d;
   background: #292723;
   box-shadow: 0 4px 24px rgb(0 0 0 / 16%);
 }
 
-.meeting-page[data-theme='dark'] .meeting-page__textarea,
-.meeting-page[data-theme='dark'] .copy-control__textarea,
-.meeting-page[data-theme='dark'] .result-card,
-.meeting-page[data-theme='dark'] .meeting-result__empty-tasks {
+:global(html[data-theme='dark']) .meeting-page .meeting-page__textarea,
+:global(html[data-theme='dark']) .meeting-page .copy-control__textarea,
+:global(html[data-theme='dark']) .meeting-page .result-card,
+:global(html[data-theme='dark']) .meeting-page .meeting-result__empty-tasks {
   border-color: #514b43;
   color: #eee8df;
   background: #22211e;
 }
 
-.meeting-page[data-theme='dark'] .meeting-page__textarea::placeholder {
+:global(html[data-theme='dark'])
+  .meeting-page
+  .meeting-page__textarea::placeholder {
   color: #b6ac9f;
 }
 
-.meeting-page[data-theme='dark'] .meeting-page__language,
-.meeting-page[data-theme='dark'] .meeting-page__theme,
-.meeting-page[data-theme='dark'] .copy-control__button--labelled {
+:global(html[data-theme='dark']) .meeting-page .meeting-page__language,
+:global(html[data-theme='dark']) .meeting-page .meeting-page__theme,
+:global(html[data-theme='dark']) .meeting-page .copy-control__button--labelled {
   border-color: #514b43;
   color: #e4dbd0;
   background: #292723;
 }
 
-.meeting-page[data-theme='dark'] .meeting-page__language-options {
+:global(html[data-theme='dark']) .meeting-page .meeting-page__language-options {
   border-color: #514b43;
   background: #292723;
   box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
 }
 
-.meeting-page[data-theme='dark'] .meeting-page__language-option {
+:global(html[data-theme='dark']) .meeting-page .meeting-page__language-option {
   color: #e4dbd0;
 }
 
-.meeting-page[data-theme='dark']
+:global(html[data-theme='dark'])
+  .meeting-page
   .meeting-page__language-option[aria-pressed='true'] {
   color: #efb79e;
   background: #44342d;
 }
 
 @media (hover: hover) {
-  .meeting-page[data-theme='dark'] .meeting-page__language:hover,
-  .meeting-page[data-theme='dark'] .meeting-page__theme:hover,
-  .meeting-page[data-theme='dark'] .copy-control__button:hover {
+  :global(html[data-theme='dark']) .meeting-page .meeting-page__language:hover,
+  :global(html[data-theme='dark']) .meeting-page .meeting-page__theme:hover,
+  :global(html[data-theme='dark']) .meeting-page .copy-control__button:hover {
     border-color: #75695d;
     color: #fff9f1;
     background: #37332e;
   }
 
-  .meeting-page[data-theme='dark'] .meeting-page__language-option:hover {
+  :global(html[data-theme='dark'])
+    .meeting-page
+    .meeting-page__language-option:hover {
     background: #37332e;
   }
 }
 
-.meeting-page[data-theme='dark'] .meeting-page__submit:disabled {
+:global(html[data-theme='dark']) .meeting-page .meeting-page__submit:disabled {
   border-color: #514b43;
   color: #b9afa3;
   background: #39352f;
 }
 
-.meeting-page[data-theme='dark'] .meeting-page__hint-text {
+:global(html[data-theme='dark']) .meeting-page .meeting-page__hint-text {
   color: #211f1b;
   background: #e4dbd0;
 }
 
-.meeting-page[data-theme='dark'] .meeting-page__empty-icon {
+:global(html[data-theme='dark']) .meeting-page .meeting-page__empty-icon {
   border-color: #6c4c3f;
   color: #efb092;
   background: #3b2d27;
 }
 
-.meeting-page[data-theme='dark'] .meeting-page__loader::before,
-.meeting-page[data-theme='dark'] .meeting-page__loader::after {
+:global(html[data-theme='dark']) .meeting-page .meeting-page__loader::before,
+:global(html[data-theme='dark']) .meeting-page .meeting-page__loader::after {
   mix-blend-mode: normal;
 }
 
-.meeting-page[data-theme='dark'] .meeting-result__toolbar,
-.meeting-page[data-theme='dark'] .meeting-result__divider {
+:global(html[data-theme='dark']) .meeting-page .meeting-result__toolbar,
+:global(html[data-theme='dark']) .meeting-page .meeting-result__divider {
   border-color: #49443d;
 }
 
-.meeting-page[data-theme='dark'] .meeting-result__count {
+:global(html[data-theme='dark']) .meeting-page .meeting-result__count {
   color: #efb79e;
   background: #44342d;
 }
 
-.meeting-page[data-theme='dark'] .meeting-result__empty-tasks,
-.meeting-page[data-theme='dark'] .result-card__text,
-.meeting-page[data-theme='dark'] .result-card__list,
-.meeting-page[data-theme='dark'] .result-card__details,
-.meeting-page[data-theme='dark'] .result-card__detail-label,
-.meeting-page[data-theme='dark'] .copy-control__fallback,
-.meeting-page[data-theme='dark'] .copy-control__close,
-.meeting-page[data-theme='dark'] .copy-control__button {
+:global(html[data-theme='dark']) .meeting-page .meeting-result__empty-tasks,
+:global(html[data-theme='dark']) .meeting-page .result-card__text,
+:global(html[data-theme='dark']) .meeting-page .result-card__list,
+:global(html[data-theme='dark']) .meeting-page .result-card__details,
+:global(html[data-theme='dark']) .meeting-page .result-card__detail-label,
+:global(html[data-theme='dark']) .meeting-page .copy-control__fallback,
+:global(html[data-theme='dark']) .meeting-page .copy-control__close,
+:global(html[data-theme='dark']) .meeting-page .copy-control__button {
   color: #cfc6b9;
 }
 
-.meeting-page[data-theme='dark'] .copy-control__button--labelled {
+:global(html[data-theme='dark']) .meeting-page .copy-control__button--labelled {
   color: #e4dbd0;
 }
 
-.meeting-page[data-theme='dark'] .copy-control__icon--success {
+:global(html[data-theme='dark']) .meeting-page .copy-control__icon--success {
   color: #a6d39c;
 }
 
-.meeting-page[data-theme='dark'] .copy-control__close:hover {
+:global(html[data-theme='dark']) .meeting-page .copy-control__close:hover {
   background: #403a33;
 }
 
-.meeting-page[data-theme='dark'] .meeting-page__shimmer {
+:global(html[data-theme='dark']) .meeting-page .meeting-page__shimmer {
   color: #e0d6c9;
 }
 
@@ -823,7 +837,7 @@
       animation: meeting-page__shimmer 2s linear infinite;
     }
 
-    .meeting-page[data-theme='dark'] .meeting-page__shimmer {
+    :global(html[data-theme='dark']) .meeting-page .meeting-page__shimmer {
       background-image:
         linear-gradient(
           90deg,
