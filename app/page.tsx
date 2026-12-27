@@ -2,7 +2,6 @@
 
 import { useRef, useState, type ChangeEvent, type SubmitEvent } from "react";
 import { ResultWithCopy } from "../components/result-with-copy";
-import { mockSummarizeMeeting } from "../lib/mock-summarize-meeting";
 import type { MeetingResult } from "../types/meeting";
 
 export default function Home() {
@@ -31,7 +30,15 @@ export default function Home() {
     setError("");
 
     try {
-      setResult(await mockSummarizeMeeting());
+      const response = await fetch("/api/summarize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: meetingText }),
+      });
+
+      if (!response.ok) throw new Error("Не удалось сформировать итоги.");
+
+      setResult((await response.json()) as MeetingResult);
     } catch {
       setError("Не удалось сформировать итоги. Попробуйте ещё раз.");
     } finally {

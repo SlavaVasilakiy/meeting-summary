@@ -18,7 +18,6 @@ export function ResultWithCopy({ result }: { result: MeetingResult }) {
 
   return (
     <>
-      <p>Тестовый пример</p>
       <SummaryCard result={result} />
       <button type="button" onClick={handleCopy}>Копировать итоги</button>
       {copyStatus === "success" && <p role="status">Итоги скопированы.</p>}

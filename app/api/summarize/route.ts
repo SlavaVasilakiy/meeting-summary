@@ -1,4 +1,4 @@
-import { exampleMeetingResult } from "../../../examples/meeting-result";
+import { summarizeWithOpenAI } from "../../../lib/summarize-with-openai";
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -19,5 +19,13 @@ export async function POST(request: Request) {
     return Response.json({ error: "Введите текст встречи." }, { status: 400 });
   }
 
-  return Response.json(exampleMeetingResult);
+  try {
+    const result = await summarizeWithOpenAI(body.text);
+    return Response.json(result);
+  } catch {
+    return Response.json(
+      { error: "Не удалось сформировать итоги. Попробуйте ещё раз." },
+      { status: 502 },
+    );
+  }
 }
