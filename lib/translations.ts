@@ -14,7 +14,8 @@ export const translations = {
     processing: 'Формируем резюме...',
     completed: 'Резюме сформировано.',
     emptyResultTitle: 'Здесь появится резюме встречи',
-    emptyResultDescription: 'Вставьте текст и нажмите «Сформировать резюме».',
+    emptyResultDescription:
+      'Вставьте текст и нажмите «Сформировать\u00a0резюме».',
     genericError: 'Не удалось сформировать резюме',
     requestRejectedError: 'Сервис обработки отклонил запрос.',
     textSaved: 'Текст встречи сохранён.',
@@ -54,7 +55,8 @@ export const translations = {
     processing: 'Generating summary...',
     completed: 'Summary generated.',
     emptyResultTitle: 'Your meeting summary will appear here',
-    emptyResultDescription: 'Paste your text and click “Generate summary”.',
+    emptyResultDescription:
+      'Paste your text and click “Generate\u00a0summary”.',
     genericError: 'Could not generate the summary',
     requestRejectedError: 'The processing service rejected the request.',
     textSaved: 'Your meeting text is still here.',
