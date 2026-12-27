@@ -8,7 +8,8 @@
     "start": "next start",
     "pretest": "node -e \"require('node:fs').rmSync('.next/test-build', { recursive: true, force: true })\"",
     "test": "tsc -p tsconfig.test.json && cd .next/test-build && node --experimental-test-module-mocks --test",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check": "npm run lint && tsc --noEmit && npm test"
   },
   "dependencies": {
     "ajv": "^8.20.0",
