@@ -1,9 +1,33 @@
 html {
-  background: #f7f5ef;
+  --color-background: #f7f5ef;
+  --color-text: #302d28;
+  --color-surface: #fffefa;
+  --color-surface-muted: #fbfaf7;
+  --color-border: #e6e0d6;
+  --color-border-panel: #e8e3d9;
+  --color-divider: #eee9e1;
+  --color-accent: #a85e45;
+  --color-text-inverse: #fffefa;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --radius-sm: 7px;
+  --radius-control: 9px;
+  --radius-card: 10px;
+
+  background: var(--color-background);
 }
 
 html[data-theme='dark'] {
-  background: #1d1c1a;
+  --color-background: #1d1c1a;
+  --color-text: #f0ebe3;
+  --color-surface: #292723;
+  --color-surface-muted: #22211e;
+  --color-border: #514b43;
+  --color-border-panel: #49443d;
+  --color-divider: #49443d;
+
   color-scheme: dark;
 }
 

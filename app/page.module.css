@@ -1,8 +1,8 @@
 .meeting-page {
   min-height: 100vh;
   padding: 32px 48px 28px;
-  color: #302d28;
-  background: #f7f5ef;
+  color: var(--color-text);
+  background: var(--color-background);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 14px;
   line-height: 1.55;
@@ -19,13 +19,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
 .meeting-page__preferences {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-sm);
 }
 
 .meeting-page__language-menu {
@@ -35,10 +35,10 @@
 .meeting-page__language,
 .meeting-page__theme {
   height: 38px;
-  border: 1px solid #e6e0d6;
-  border-radius: 9px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
   color: #504a42;
-  background: #fffefa;
+  background: var(--color-surface);
   font: inherit;
   cursor: pointer;
 }
@@ -56,10 +56,10 @@
   top: calc(100% + 8px);
   right: 0;
   min-width: 132px;
-  padding: 4px;
-  border: 1px solid #e6e0d6;
-  border-radius: 10px;
-  background: #fffefa;
+  padding: var(--space-xs);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
   box-shadow: 0 8px 24px rgb(48 45 40 / 10%);
   opacity: 0;
   visibility: hidden;
@@ -98,7 +98,7 @@
   justify-content: center;
   align-items: center;
   min-width: 38px;
-  padding: 8px;
+  padding: var(--space-sm);
 }
 
 .meeting-page__theme--dark,
@@ -162,16 +162,16 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
-  gap: 20px;
+  gap: var(--space-lg);
   margin-top: 38px;
 }
 
 .meeting-page__panel {
   min-width: 0;
   padding: 28px;
-  border: 1px solid #e8e3d9;
+  border: 1px solid var(--color-border-panel);
   border-radius: 15px;
-  background: #fffefa;
+  background: var(--color-surface);
   box-shadow: 0 4px 24px rgb(60 49 39 / 4%);
 }
 
@@ -217,17 +217,17 @@
 .meeting-page__form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 20px;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
 }
 
 .meeting-page__textarea,
 .copy-control__textarea {
   width: 100%;
-  border: 1px solid #e6e0d6;
-  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
   color: #38332d;
-  background: #fbfaf7;
+  background: var(--color-surface-muted);
   font: inherit;
 }
 
@@ -256,13 +256,13 @@
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-md);
   min-height: 43px;
   padding: 0 17px;
-  border: 1px solid #a85e45;
-  border-radius: 9px;
-  color: #fffefa;
-  background: #a85e45;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-control);
+  color: var(--color-text-inverse);
+  background: var(--color-accent);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -304,8 +304,8 @@
 .meeting-page__hint-text {
   display: block;
   padding: 8px 10px;
-  border-radius: 7px;
-  color: #fffefa;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-inverse);
   background: #3f3932;
   font-size: 12px;
   line-height: 1.4;
@@ -386,7 +386,7 @@
 }
 
 .meeting-page__retry {
-  margin-top: 20px;
+  margin-top: var(--space-lg);
 }
 
 .meeting-page__visually-hidden {
@@ -409,7 +409,7 @@
   align-items: center;
   margin-bottom: 18px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #eee9e1;
+  border-bottom: 1px solid var(--color-divider);
 }
 
 .meeting-result__ready {
@@ -432,7 +432,7 @@
   width: 100%;
   margin: 0;
   border: 0;
-  border-top: 1px solid #eee9e1;
+  border-top: 1px solid var(--color-divider);
 }
 
 .meeting-result__section-heading {
@@ -452,7 +452,7 @@
   place-items: center;
   min-width: 22px;
   height: 22px;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   color: #a9745b;
   background: #f6eee8;
   font-size: 11px;
@@ -470,18 +470,18 @@
 .meeting-result__empty-tasks {
   margin: 0;
   padding: 14px 16px;
-  border: 1px dashed #e6e0d6;
-  border-radius: 10px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
   color: #91877a;
-  background: #fbfaf7;
+  background: var(--color-surface-muted);
 }
 
 .result-card {
   min-width: 0;
   padding: 15px 16px;
-  border: 1px solid #eee9e1;
-  border-radius: 10px;
-  background: #fbfaf7;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-muted);
 }
 
 .result-card__heading {
@@ -546,7 +546,7 @@
   height: 30px;
   padding: 6px;
   border: 1px solid transparent;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   color: #8e867c;
   background: transparent;
   font: inherit;
@@ -555,9 +555,9 @@
 
 @media (hover: hover) {
   .copy-control__button:hover {
-    border-color: #e6e0d6;
+    border-color: var(--color-border);
     color: #504a42;
-    background: #fffefa;
+    background: var(--color-surface);
   }
 }
 
@@ -571,9 +571,9 @@
   width: auto;
   height: 32px;
   padding: 6px 9px;
-  border-color: #eee9e1;
+  border-color: var(--color-divider);
   color: #6b6258;
-  background: #fffefa;
+  background: var(--color-surface);
   font-size: 12px;
 }
 
@@ -588,9 +588,9 @@
   right: 0;
   width: min(300px, 75vw);
   padding: 12px;
-  border: 1px solid #e8e3d9;
+  border: 1px solid var(--color-border-panel);
   border-radius: 8px;
-  background: #fffefa;
+  background: var(--color-surface);
   box-shadow: 0 4px 16px rgb(60 49 39 / 12%);
   color: #6a6258;
   font-size: 12px;
@@ -599,7 +599,7 @@
 .copy-control__fallback-heading {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-sm);
 }
 
 .copy-control__close {
@@ -627,8 +627,8 @@
 
 .copy-control__textarea {
   display: block;
-  margin-top: 8px;
-  padding: 8px;
+  margin-top: var(--space-sm);
+  padding: var(--space-sm);
   resize: vertical;
 }
 
@@ -637,14 +637,8 @@
   color: #726a61;
 }
 
-:global(html[data-theme='dark']) .meeting-page {
-  color: #f0ebe3;
-  background: #1d1c1a;
-  color-scheme: dark;
-}
-
 :global(html[data-theme='dark']) .meeting-page .meeting-page__brand {
-  color: #f0ebe3;
+  color: var(--color-text);
 }
 
 :global(html[data-theme='dark']) .meeting-page .meeting-page__subtitle,
@@ -655,8 +649,6 @@
 
 :global(html[data-theme='dark']) .meeting-page .meeting-page__panel,
 :global(html[data-theme='dark']) .meeting-page .copy-control__fallback {
-  border-color: #49443d;
-  background: #292723;
   box-shadow: 0 4px 24px rgb(0 0 0 / 16%);
 }
 
@@ -664,9 +656,8 @@
 :global(html[data-theme='dark']) .meeting-page .copy-control__textarea,
 :global(html[data-theme='dark']) .meeting-page .result-card,
 :global(html[data-theme='dark']) .meeting-page .meeting-result__empty-tasks {
-  border-color: #514b43;
+  border-color: var(--color-border);
   color: #eee8df;
-  background: #22211e;
 }
 
 :global(html[data-theme='dark'])
@@ -678,14 +669,11 @@
 :global(html[data-theme='dark']) .meeting-page .meeting-page__language,
 :global(html[data-theme='dark']) .meeting-page .meeting-page__theme,
 :global(html[data-theme='dark']) .meeting-page .copy-control__button--labelled {
-  border-color: #514b43;
+  border-color: var(--color-border);
   color: #e4dbd0;
-  background: #292723;
 }
 
 :global(html[data-theme='dark']) .meeting-page .meeting-page__language-options {
-  border-color: #514b43;
-  background: #292723;
   box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
 }
 
@@ -717,7 +705,7 @@
 }
 
 :global(html[data-theme='dark']) .meeting-page .meeting-page__submit:disabled {
-  border-color: #514b43;
+  border-color: var(--color-border);
   color: #b9afa3;
   background: #39352f;
 }
@@ -740,7 +728,7 @@
 
 :global(html[data-theme='dark']) .meeting-page .meeting-result__toolbar,
 :global(html[data-theme='dark']) .meeting-page .meeting-result__divider {
-  border-color: #49443d;
+  border-color: var(--color-divider);
 }
 
 :global(html[data-theme='dark']) .meeting-page .meeting-result__count {
