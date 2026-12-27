@@ -13,8 +13,8 @@ export async function summarizeWithOpenAI(
   const openai = new OpenAI({ maxRetries: 0 });
 
   const response = await openai.responses.create({
-    model: 'gpt-6-luna',
-    reasoning: { effort: 'xhigh' },
+    model: 'gpt-6.2-sol',
+    reasoning: { effort: 'high' },
     instructions: [
       'Подведи итоги встречи и выдели задачи, открытые вопросы и предложения.',
       'В резюме кратко изложи основные темы и принятые решения, без второстепенных подробностей и повторов.',
